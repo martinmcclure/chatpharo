@@ -11,12 +11,6 @@ Class {
 	#package : 'AI-ChatPharo-Agent'
 }
 
-{ #category : 'api' }
-ChatPharoPharoInferAgent class >> displayName [
-
-	^ 'PharoInfer'
-]
-
 { #category : 'models' }
 ChatPharoPharoInferAgent class >> discoverModels [
 
@@ -28,6 +22,12 @@ ChatPharoPharoInferAgent class >> discoverModels [
 	  manager allModels asOrderedCollection ]
 		  on: Error
 		  do: [ OrderedCollection new ]
+]
+
+{ #category : 'api' }
+ChatPharoPharoInferAgent class >> displayName [
+
+	^ 'PharoInfer'
 ]
 
 { #category : 'api' }
