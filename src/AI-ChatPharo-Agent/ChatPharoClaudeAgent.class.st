@@ -157,7 +157,7 @@ ChatPharoClaudeAgent >> supportsToolCalling [
 { #category : 'initialization' }
 ChatPharoClaudeAgent >> temperature [
 
-	^ temperature
+	^ nil
 ]
 
 { #category : 'accessing' }
