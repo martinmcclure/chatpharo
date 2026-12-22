@@ -24,6 +24,20 @@ ChatPharoNavigationTools >> classNamed: aName [
 ]
 
 { #category : 'private' }
+ChatPharoNavigationTools >> classesMatching: aString [
+
+	| matches |
+	matches := (self class environment allClasses select: [ :each | each name includesSubstring: aString caseSensitive: false ])
+		           sorted: [ :a :b | a name <= b name ].
+	^ Dictionary new
+		  at: 'classes' put: ((matches first: (self resultLimit min: matches size)) collect: [ :each |
+					   Dictionary with: 'class' -> each name with: 'package' -> each package name ]);
+		  at: 'count' put: matches size;
+		  at: 'truncated' put: matches size > self resultLimit;
+		  yourself
+]
+
+{ #category : 'private' }
 ChatPharoNavigationTools >> describeMethod: aMethod [
 
 	^ Dictionary new
@@ -110,35 +124,6 @@ ChatPharoNavigationTools >> getMethodSourceTool [
 				  side: (arguments at: 'side' ifAbsent: [ 'instance' ]) ]
 ]
 
-{ #category : 'tools' }
-ChatPharoNavigationTools >> runTestsTool [
-
-	^ (self
-		   toolNamed: 'run_tests'
-		   description: 'Runs the SUnit tests of a test class, or of every test class in a package, and answers the counts with the failing and erroring tests. Use it to verify a change.'
-		   properties: (Dictionary
-				    with: 'class_name' -> (self property: 'string' description: 'A TestCase subclass to run')
-				    with: 'package' -> (self property: 'string' description: 'A package whose test classes are all run'))
-		   required: #(  )
-		   do: [ :arguments | self runTestsFor: arguments ])
-		  beMutating;
-		  yourself
-]
-
-{ #category : 'private' }
-ChatPharoNavigationTools >> classesMatching: aString [
-
-	| matches |
-	matches := (self class environment allClasses select: [ :each | each name includesSubstring: aString caseSensitive: false ])
-		           sorted: [ :a :b | a name <= b name ].
-	^ Dictionary new
-		  at: 'classes' put: ((matches first: (self resultLimit min: matches size)) collect: [ :each |
-					   Dictionary with: 'class' -> each name with: 'package' -> each package name ]);
-		  at: 'count' put: matches size;
-		  at: 'truncated' put: matches size > self resultLimit;
-		  yourself
-]
-
 { #category : 'private' }
 ChatPharoNavigationTools >> implementorsOf: aSelector [
 
@@ -166,6 +151,21 @@ ChatPharoNavigationTools >> runTestsFor: arguments [
 	suite := self testSuiteFor: arguments.
 	suite ifNil: [ ^ Dictionary with: 'error' -> 'Give the class_name of a TestCase subclass or a package that contains test classes.' ].
 	^ self summarize: suite run
+]
+
+{ #category : 'tools' }
+ChatPharoNavigationTools >> runTestsTool [
+
+	^ (self
+		   toolNamed: 'run_tests'
+		   description: 'Runs the SUnit tests of a test class, or of every test class in a package, and answers the counts with the failing and erroring tests. Use it to verify a change.'
+		   properties: (Dictionary
+				    with: 'class_name' -> (self property: 'string' description: 'A TestCase subclass to run')
+				    with: 'package' -> (self property: 'string' description: 'A package whose test classes are all run'))
+		   required: #(  )
+		   do: [ :arguments | self runTestsFor: arguments ])
+		  beMutating;
+		  yourself
 ]
 
 { #category : 'private' }

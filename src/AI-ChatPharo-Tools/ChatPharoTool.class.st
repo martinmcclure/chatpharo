@@ -272,6 +272,7 @@ ChatPharoTool >> baseURL: anObject [
 ChatPharoTool >> buildPayloadFor: messages [
 
 	| data toolSchemas ethicsPayload director tokenBudgetValue |
+	model = 'claude-opus-5-6' ifFalse: [ self error: 'Model slipped again' ].
 	data := Dictionary new: 8.
 	data at: 'model' put: model.
 	data at: 'messages' put: messages.

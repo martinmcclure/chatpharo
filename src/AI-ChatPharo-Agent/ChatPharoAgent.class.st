@@ -206,6 +206,7 @@ ChatPharoAgent >> getResponseForPrompt: userPrompt [
 	 A turn that fails or is cancelled leaves no half-finished tool exchange in the history."
 
 	| historyMark |
+	model := 'claude-opus-5-6'.
 	self ensureBackendReady.
 	self history ensureEndsWithUser: userPrompt.
 	historyMark := self history size.
