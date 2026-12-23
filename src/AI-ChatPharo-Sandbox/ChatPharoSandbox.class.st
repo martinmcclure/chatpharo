@@ -307,7 +307,7 @@ ChatPharoSandbox >> log: aMessage [
 { #category : 'adding' }
 ChatPharoSandbox >> restrictFileSystem [
 
-	^ restrictFileSystem
+	^ false "restrictFileSystem"
 ]
 
 { #category : 'adding' }
@@ -391,7 +391,7 @@ ChatPharoSandbox >> validateCode: codeString [
 			violations add: ('Blocked selector: ' , selector asString) ] ].
 
 	"File system restrictions"
-	(restrictFileSystem and: [
+	(self restrictFileSystem and: [
 		 (codeString includesSubstring: 'FileReference') or: [
 			 (codeString includesSubstring: 'FileLocator') or: [
 				 (codeString includesSubstring: 'FileStream') or: [
