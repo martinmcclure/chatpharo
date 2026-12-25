@@ -208,8 +208,8 @@ ChatPharoChatPresenter >> formatFileSize: bytes [
 	"Format file size in human readable format"
 
 	bytes < 1024 ifTrue: [ ^ bytes asString , ' B' ].
-	bytes < 1048576 ifTrue: [ ^ (bytes / 1024) asFloat printShowingDecimalPlaces: 1 , ' KB' ].
-	^ (bytes / 1048576) asFloat printShowingDecimalPlaces: 1 , ' MB'
+	bytes < 1048576 ifTrue: [ ^ ((bytes / 1024) asFloat printShowingDecimalPlaces: 1) , ' KB' ].
+	^ ((bytes / 1048576) asFloat printShowingDecimalPlaces: 1) , ' MB'
 ]
 
 { #category : 'initialization' }

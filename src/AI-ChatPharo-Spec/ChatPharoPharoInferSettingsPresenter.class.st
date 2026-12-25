@@ -36,6 +36,16 @@ ChatPharoPharoInferSettingsPresenter >> connectPresenters [
 		self updateTopPFrom: text ]
 ]
 
+{ #category : 'actions' }
+ChatPharoPharoInferSettingsPresenter >> copyModelFile: sourceFile to: targetFile [
+
+	targetFile parent ensureCreateDirectory.
+	sourceFile fullName = targetFile fullName ifTrue: [ ^ targetFile ].
+	targetFile exists ifTrue: [ targetFile deleteIfAbsent: [ ] ].
+	sourceFile copyTo: targetFile.
+	^ targetFile
+]
+
 { #category : 'layout' }
 ChatPharoPharoInferSettingsPresenter >> defaultLayout [
 
@@ -80,58 +90,6 @@ ChatPharoPharoInferSettingsPresenter >> defaultLayout [
 		  yourself
 ]
 
-{ #category : 'initialization' }
-ChatPharoPharoInferSettingsPresenter >> initializePresenters [
-
-	super initializePresenters.
-	statusLabel := self newLabel
-		               label: ChatPharoPharoInferRuntime statusText;
-		               yourself.
-	modelsDrop := SpDropListPresenter new.
-	refreshButton := self newButton
-		                 label: 'Refresh';
-		                 icon: (self iconNamed: #refresh);
-		                 action: [ self refreshModels ];
-		                 yourself.
-	importButton := self newButton
-		                label: 'Import GGUF';
-		                icon: (self iconNamed: #smallOpen);
-		                action: [ self importModel ];
-		                yourself.
-	prepareButton := self newButton
-		                 label: 'Prepare Runtime';
-		                 icon: (self iconNamed: #glamorousGo);
-		                 action: [ self prepareRuntime ];
-		                 yourself.
-	temperatureInput := self newTextInput
-		                    placeholder: '0.7';
-		                    text: model temperature asString;
-		                    yourself.
-	maxTokensInput := self newTextInput
-		                  placeholder: 'e.g. 512';
-		                  text: (model maxTokens
-				                   ifNil: [ '' ]
-				                   ifNotNil: [ model maxTokens asString ]);
-		                  yourself.
-	topPInput := self newTextInput
-		             placeholder: 'e.g. 0.9';
-		             text: (model topP
-				              ifNil: [ '' ]
-				              ifNotNil: [ model topP asString ]);
-		             yourself.
-	self refreshModels
-]
-
-{ #category : 'actions' }
-ChatPharoPharoInferSettingsPresenter >> copyModelFile: sourceFile to: targetFile [
-
-	targetFile parent ensureCreateDirectory.
-	sourceFile fullName = targetFile fullName ifTrue: [ ^ targetFile ].
-	targetFile exists ifTrue: [ targetFile deleteIfAbsent: [ ] ].
-	sourceFile copyTo: targetFile.
-	^ targetFile
-]
-
 { #category : 'actions' }
 ChatPharoPharoInferSettingsPresenter >> importModel [
 
@@ -173,6 +131,48 @@ ChatPharoPharoInferSettingsPresenter >> importModel: sourceFile to: targetFile [
 				self defer: [
 					statusLabel label: 'Model import failed.'.
 					self inform: 'Failed to import model: ' , ex messageText ] ] ] fork
+]
+
+{ #category : 'initialization' }
+ChatPharoPharoInferSettingsPresenter >> initializePresenters [
+
+	super initializePresenters.
+	statusLabel := self newLabel
+		               label: ChatPharoPharoInferRuntime statusText;
+		               yourself.
+	modelsDrop := SpDropListPresenter new.
+	refreshButton := self newButton
+		                 label: 'Refresh';
+		                 icon: (self iconNamed: #refresh);
+		                 action: [ self refreshModels ];
+		                 yourself.
+	importButton := self newButton
+		                label: 'Import GGUF';
+		                icon: (self iconNamed: #smallOpen);
+		                action: [ self importModel ];
+		                yourself.
+	prepareButton := self newButton
+		                 label: 'Prepare Runtime';
+		                 icon: (self iconNamed: #glamorousGo);
+		                 action: [ self prepareRuntime ];
+		                 yourself.
+	temperatureInput := self newTextInput
+		                    placeholder: '0.7';
+		                    text: model temperature asString;
+		                    yourself.
+	maxTokensInput := self newTextInput
+		                  placeholder: 'e.g. 512';
+		                  text: (model maxTokens
+				                   ifNil: [ '' ]
+				                   ifNotNil: [ model maxTokens asString ]);
+		                  yourself.
+	topPInput := self newTextInput
+		             placeholder: 'e.g. 0.9';
+		             text: (model topP
+				              ifNil: [ '' ]
+				              ifNotNil: [ model topP asString ]);
+		             yourself.
+	self refreshModels
 ]
 
 { #category : 'accessing' }

@@ -60,6 +60,15 @@ ChatPharoUITools >> describeWindowTool [
 		  do: [ :arguments | self withWindow: arguments do: [ :window | window describe ] ]
 ]
 
+{ #category : 'private' }
+ChatPharoUITools >> designator: aValue [
+	"Models send positions and ids as numbers or as digit strings; answer an Integer for both."
+
+	^ (aValue isString and: [ aValue notEmpty and: [ aValue isAllDigits ] ])
+		  ifTrue: [ aValue asInteger ]
+		  ifFalse: [ aValue ]
+]
+
 { #category : 'accessing' }
 ChatPharoUITools >> gestureTimeout [
 
@@ -191,15 +200,6 @@ ChatPharoUITools >> typeTextTool [
 		   do: [ :arguments | self on: arguments gesture: [ :widget | widget type: (arguments at: 'text') ] ])
 		  beMutating;
 		  yourself
-]
-
-{ #category : 'private' }
-ChatPharoUITools >> designator: aValue [
-	"Models send positions and ids as numbers or as digit strings; answer an Integer for both."
-
-	^ (aValue isString and: [ aValue notEmpty and: [ aValue isAllDigits ] ])
-		  ifTrue: [ aValue asInteger ]
-		  ifFalse: [ aValue ]
 ]
 
 { #category : 'private' }

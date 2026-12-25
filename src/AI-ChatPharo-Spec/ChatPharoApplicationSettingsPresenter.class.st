@@ -118,6 +118,14 @@ ChatPharoApplicationSettingsPresenter >> plansFeature [
 		  yourself
 ]
 
+{ #category : 'private' }
+ChatPharoApplicationSettingsPresenter >> runBridge: aBoolean [
+
+	aBoolean
+		ifTrue: [ ChatPharoMCPBridge default start ]
+		ifFalse: [ ChatPharoMCPBridge default stop ]
+]
+
 { #category : 'private - features' }
 ChatPharoApplicationSettingsPresenter >> skillsFeature [
 
@@ -141,14 +149,6 @@ ChatPharoApplicationSettingsPresenter >> terminalAgentsFeature [
 		  configuredBy: [ ChatPharoMCPBridgePresenter on: ChatPharoMCPBridge default ];
 		  providingTools: [ (ChatPharoToolbox settings: model) enabledTools ];
 		  yourself
-]
-
-{ #category : 'private' }
-ChatPharoApplicationSettingsPresenter >> runBridge: aBoolean [
-
-	aBoolean
-		ifTrue: [ ChatPharoMCPBridge default start ]
-		ifFalse: [ ChatPharoMCPBridge default stop ]
 ]
 
 { #category : 'private - features' }
