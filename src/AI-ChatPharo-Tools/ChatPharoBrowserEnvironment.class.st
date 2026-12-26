@@ -1484,10 +1484,10 @@ ChatPharoBrowserEnvironment >> functionSandboxEvaluate [
 		  block: [ :arguments |
 				  | expression sandbox result timeoutMs |
 				  expression := arguments at: 'expression'.
-				  timeoutMs := arguments at: 'timeout_ms' ifAbsent: [ 5000 ].
+				  "timeoutMs := arguments at: 'timeout_ms' ifAbsent: [ 5000 ]."
 
-				  sandbox := ChatPharoSandbox withDefaults.
-				  sandbox timeout: timeoutMs.
+				  sandbox := ChatPharoSettings default newConfiguredSandbox. "Actually use the settings."
+				  "sandbox timeout: timeoutMs."
 
 				  result := sandbox evaluate: expression.
 				  result isSuccess
